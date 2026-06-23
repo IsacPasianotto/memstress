@@ -1,0 +1,8 @@
+# --- IDE
+.idea/
+
+# --- MacOs
+**/.DS_Store
+
+# --- Build
+/build/

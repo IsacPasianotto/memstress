@@ -1,0 +1,52 @@
+cmake_minimum_required(VERSION 4.2)
+# --- Detect OS to force gcc and avoid Apple Clang ---
+if(APPLE)
+    set(CMAKE_C_COMPILER gcc-15)
+endif()
+
+project(memstress C)
+
+set(CMAKE_C_STANDARD 23)
+
+# --- Sources
+file(GLOB SRC "src/*.c")
+set(MAIN_SRC main.c)
+
+# ---- Target
+add_executable(memstress ${MAIN_SRC} ${SRC})
+
+# --- Compiler flags
+if (CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(memstress PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+            -fopenmp
+            -O3
+            -Ofast
+            -ffast-math
+            -march=native
+            -ftree-vectorize
+            -funroll-loops
+    )
+else()
+    message(FATAL_ERROR "Unsupported compiler: ${CMAKE_C_COMPILER_ID}. Please use GCC.")
+endif()
+
+# -- linux-only flags
+if(UNIX AND NOT APPLE)
+    target_compile_options(memstress PRIVATE -mcmodel=medium)
+endif()
+
+# ---- Include directories
+# Include directory
+target_include_directories(memstress PRIVATE include)
+
+# OpenMP linking
+find_package(OpenMP REQUIRED)
+target_link_libraries(memstress PRIVATE OpenMP::OpenMP_C)
+
+# --- Release-specific flags
+target_compile_definitions(memstress PRIVATE
+        $<$<CONFIG:Debug>:DEBUG>  # add -DDEBUG in Debug mode
+)
