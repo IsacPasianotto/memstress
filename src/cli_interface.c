@@ -21,7 +21,7 @@ static void usage(const char *progname)
             "        Percentage to fill [0-100]\n\n"
 
             "  -e  --estimate\n"
-            "        Estimate the RAM bandwith and exit"
+            "        Estimate the RAM bandwidth and exit"
 
             "  -t, --time-to-run SECONDS\n"
             "        Runtime duration (>0)\n",
@@ -97,7 +97,6 @@ static void validate_size(const char *str)
         default:
             fprintf(stderr, "Invalid size: '%s'\n", str);
             exit(ERR_INVALID_ARGUMENTS);
-            break;
     }
 }
 
@@ -108,7 +107,10 @@ void parse_arguments(int argc, char *argv[], options_t *opts)
     int have_percentage = 0;
     int have_seconds = 0;
     // default
+    opts->size_to_alloc = NULL;
+    opts->percentage_to_fill = 0.0;
     opts->make_bw_estimate = 0;
+    opts->time_to_run = 0;
 
     static struct option long_options[] =
     {
@@ -116,7 +118,6 @@ void parse_arguments(int argc, char *argv[], options_t *opts)
         {"percentage", required_argument, NULL, 'p'},
         {"estimate", no_argument, NULL, 'e'},
         {"time-to-run", required_argument, NULL, 't'},
-        {0, 0, 0, 0}
     };
 
     int c;
@@ -171,7 +172,7 @@ void parse_arguments(int argc, char *argv[], options_t *opts)
 #ifdef DEBUG
     printf(GREEN "[ debug - parse_arguments ]" RESET_COL " ------ parsed config ------\n");
     printf(GREEN "[ debug - parse_arguments ]" RESET_COL " size_to_alloc: \t %s\n", opts->size_to_alloc);
-    printf(GREEN "[ debug - parse_arguments ]" RESET_COL " percentage_to_fill:\t %f\n", opts->percentage_to_fill);
+    printf(GREEN "[ debug - parse_arguments ]" RESET_COL " percentage_to_fill:\t %.2f\n", opts->percentage_to_fill);
     printf(GREEN "[ debug - parse_arguments ]" RESET_COL " make_bw_estimate: \t %d\n", opts->make_bw_estimate);
     printf(GREEN "[ debug - parse_arguments ]" RESET_COL " seconds_to_run: \t %u\n", opts->time_to_run);
     printf(GREEN "[ debug - parse_arguments ]" RESET_COL " ---------------------------\n");

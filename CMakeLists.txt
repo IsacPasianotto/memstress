@@ -9,8 +9,11 @@ project(memstress C)
 set(CMAKE_C_STANDARD 23)
 
 # --- Sources
-file(GLOB SRC "src/*.c")
-set(MAIN_SRC main.c)
+#file(GLOB SRC "src/*.c")
+# --- auto-edited by c-lion, main
+set(MAIN_SRC main.c
+        src/cli_interface.c
+        src/count_mem_bytes.c)
 
 # ---- Target
 add_executable(memstress ${MAIN_SRC} ${SRC})
