@@ -1,18 +1,15 @@
 #include <stdio.h>
-#include <omp.h>
+#include <stdlib.h>
 
+#include "utils.h"
+#include "cli_interface.h"
 
-int main(void) {
-    printf("Hello, World!\n");
+int main(int argc, char *argv[])
+{
+    options_t opts;
+    parse_arguments(argc, argv, &opts);
 
-#ifdef DEBUG
-    printf("Debug Mode enabled\n");
-#endif
+    printf("For now nothing is implemented yet!");
 
-#pragma omp parallel
-    {
-        printf("Hello, I am thread %d in a world of %d \n", omp_get_thread_num(), omp_get_num_threads());
-    }
-
-    return 0;
+    return EXIT_SUCCESS;
 }
