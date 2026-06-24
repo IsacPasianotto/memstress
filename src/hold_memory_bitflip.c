@@ -78,5 +78,6 @@ double hold_memory_bitflip(size_t size, unsigned int seconds)
     // double time read-write in this loop 2.0 -> 4.0
     bw = 4.0 * size * iterperformed / seconds;
     bw = bw / (1024.0 * 1024.0);
+    free(buffer);
     return bw;
 }

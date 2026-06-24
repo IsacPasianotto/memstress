@@ -70,5 +70,6 @@ double hold_memory_constant_pattern(size_t size, unsigned int seconds)
     write_event_to_file("[end] hold_memory_constant_pattern", EVENT_FILENAME);
     bw = 2.0 * size * iterperformed / seconds ;
     bw = bw / (1024.0 * 1024.0);
+    free(buffer);
     return bw;
 }

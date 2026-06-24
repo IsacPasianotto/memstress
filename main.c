@@ -4,8 +4,8 @@
 #include "cli_interface.h"
 #include "count_mem_bytes.h"
 #include "hold_memory_bitflip.h"
-#include "bw_evaluation.h"
 #include "hold_memory_constant_pattern.h"
+#include "hold_memory_random_pattern.h"
 #include "utils.h"
 
 int main(int argc, char *argv[])
@@ -29,10 +29,13 @@ int main(int argc, char *argv[])
     double bw1 = hold_memory_constant_pattern(bytes_to_allocate, opts.time_to_run);
     printf("Running `hold_memory_bitflip` func for %ud seconds",opts.time_to_run);
     double bw2 = hold_memory_bitflip(bytes_to_allocate, opts.time_to_run);
+    printf("Running `hold_memory_random_pattern` func for %ud seconds",opts.time_to_run);
+    double bw3 = hold_memory_random_pattern(bytes_to_allocate, opts.time_to_run);
 #ifdef DEBUG
     printf(CYAN "[ debug - main ]" RESET_COL "func \t\t\t bw\n");
     printf(CYAN "[ debug - main ]" RESET_COL " hold_memory_constant_pattern\t%.3f MB/s\n", bw1);
     printf(CYAN "[ debug - main ]" RESET_COL " hold_memory_bitflip\t\t%.3f MB/s\n", bw2);
+    printf(CYAN "[ debug - main ]" RESET_COL " hold_memory_random_pattern\t%.3f MB/s\n", bw3);
 #endif
 
 
