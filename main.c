@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <unistd.h>
 
+#include "allocate_and_do_nothing.h"
 #include "bw_evaluation.h"
 #include "cli_interface.h"
 #include "count_mem_bytes.h"
 #include "hold_memory_bitflip.h"
 #include "hold_memory_constant_pattern.h"
 #include "hold_memory_random_pattern.h"
+#include "allocate_and_do_nothing.h"
 #include "log_to_file.h"
 #include "utils.h"
 
@@ -48,12 +50,14 @@ int main(int argc, char *argv[])
         char string[256];
         snprintf(string, sizeof(string), "[start] iteration %d", iter);
         write_event_to_file(string, EVENT_FILENAME);
-        double bw1, bw2, bw3;
-        bw1 = hold_memory_constant_pattern(bytes_to_allocate, opts.seconds_across_runs);
+        double bw2, bw3, bw4;
+        allocate_and_do_nothing(bytes_to_allocate, opts.time_to_run);
         sleep(opts.seconds_across_runs);
-        bw2 = hold_memory_bitflip(bytes_to_allocate, opts.seconds_across_runs);
+        bw1 = hold_memory_constant_pattern(bytes_to_allocate, opts.time_to_run);
         sleep(opts.seconds_across_runs);
-        bw3 = hold_memory_random_pattern(bytes_to_allocate, opts.seconds_across_runs);
+        bw2 = hold_memory_bitflip(bytes_to_allocate, opts.time_to_run);
+        sleep(opts.seconds_across_runs);
+        bw3 = hold_memory_random_pattern(bytes_to_allocate, opts.time_to_run);
         sleep(opts.seconds_across_runs);
         snprintf(string, sizeof(string), "[end] iteration %d", iter);
         write_event_to_file(string, EVENT_FILENAME);

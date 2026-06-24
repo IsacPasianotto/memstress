@@ -26,7 +26,9 @@ set(MAIN_SRC main.c
         src/hold_memory_bitflip.c
         include/hold_memory_bitflip.h
         src/hold_memory_random_pattern.c
-        include/hold_memory_random_pattern.h)
+        include/hold_memory_random_pattern.h
+        src/allocate_and_do_nothing.c
+        include/allocate_and_do_nothing.h)
 
 # ---- Target
 add_executable(memstress ${MAIN_SRC} ${SRC})
