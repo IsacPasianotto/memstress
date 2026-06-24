@@ -10,3 +10,6 @@
 # --- outputs
 memstress_events.log
 memstress.csv
+
+# --- python notebooks
+data_analysis/
