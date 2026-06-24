@@ -10,4 +10,4 @@ debug:
 
 clean:
 	rm -rf build
-
+	rm memstress_events.log

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.2)
+cmake_minimum_required(VERSION 3.10)
 # --- Detect OS to force gcc and avoid Apple Clang ---
 if(APPLE)
     set(CMAKE_C_COMPILER gcc-15)
