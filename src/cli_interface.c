@@ -21,7 +21,7 @@ static void usage(const char *progname)
             "        Percentage to fill [0-100]\n\n"
 
             "  -e  --estimate\n"
-            "        Estimate the RAM bandwidth and exit"
+            "        Estimate the RAM bandwidth and exit\n\n"
 
             "  -t, --time-to-run SECONDS\n"
             "        Runtime duration (>0)\n",
@@ -122,7 +122,7 @@ void parse_arguments(int argc, char *argv[], options_t *opts)
 
     int c;
 
-    while ((c = getopt_long(argc, argv, "s:p:e:t:", long_options, NULL)) != -1)
+    while ((c = getopt_long(argc, argv, "s:p:et:", long_options, NULL)) != -1)
     {
         switch (c)
         {
