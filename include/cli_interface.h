@@ -10,6 +10,8 @@
         char percentage;
         char make_bw_estimate;
         unsigned int time_to_run;
+        unsigned int number_of_runs;
+        unsigned int seconds_across_runs;
     } options_t;
 #endif
 

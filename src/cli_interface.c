@@ -24,7 +24,13 @@ static void usage(const char *progname)
             "        Estimate the RAM bandwidth and exit\n\n"
 
             "  -t, --time-to-run SECONDS\n"
-            "        Runtime duration (>0)\n",
+            "        Runtime duration (>0)\n\n"
+
+            "  -r --runs INTEGER\n"
+            "        Number of runs to perform (>0)\n\n"
+
+            "  -w --wait-time SECONDS\n"
+            "        Wait time between runs (>0)\n\n",
             progname);
 }
 
@@ -44,7 +50,7 @@ static double parse_percentage(const char *str)
     return value;
 }
 
-static unsigned int parse_seconds(const char *str)
+static unsigned int parse_integers(const char *str)
 {
     char *end;
 
@@ -111,6 +117,8 @@ void parse_arguments(int argc, char *argv[], options_t *opts)
     opts->percentage_to_fill = 0.0;
     opts->make_bw_estimate = 0;
     opts->time_to_run = 0;
+    opts->number_of_runs = 15;
+    opts->seconds_across_runs = 30;
 
     static struct option long_options[] =
     {
@@ -118,11 +126,13 @@ void parse_arguments(int argc, char *argv[], options_t *opts)
         {"percentage", required_argument, NULL, 'p'},
         {"estimate", no_argument, NULL, 'e'},
         {"time-to-run", required_argument, NULL, 't'},
+        {"runs", required_argument, NULL, 'r'},
+        {"wait-time", required_argument, NULL, 'w'},
     };
 
     int c;
 
-    while ((c = getopt_long(argc, argv, "s:p:et:", long_options, NULL)) != -1)
+    while ((c = getopt_long(argc, argv, "s:p:et:r:w:", long_options, NULL)) != -1)
     {
         switch (c)
         {
@@ -138,11 +148,19 @@ void parse_arguments(int argc, char *argv[], options_t *opts)
                 break;
 
             case 't':
-                opts->time_to_run = parse_seconds(optarg);
+                opts->time_to_run = parse_integers(optarg);
                 have_seconds = 1;
                 break;
             case 'e':
                 opts->make_bw_estimate = 1;
+                break;
+
+            case 'r':
+                opts->number_of_runs = parse_integers(optarg);
+                break;
+
+            case 'w':
+                opts->seconds_across_runs = parse_integers(optarg);
                 break;
 
             default:
@@ -175,6 +193,8 @@ void parse_arguments(int argc, char *argv[], options_t *opts)
     printf(GREEN "[ debug - parse_arguments ]" RESET_COL " percentage_to_fill:\t %.2f\n", opts->percentage_to_fill);
     printf(GREEN "[ debug - parse_arguments ]" RESET_COL " make_bw_estimate: \t %d\n", opts->make_bw_estimate);
     printf(GREEN "[ debug - parse_arguments ]" RESET_COL " seconds_to_run: \t %u\n", opts->time_to_run);
+    printf(GREEN "[ debug - parse_arguments ]" RESET_COL " number_of_runs: \t %u\n", opts->number_of_runs);
+    printf(GREEN "[ debug - parse_arguments ]" RESET_COL " seconds_across_runs: \t %u\n", opts->seconds_across_runs);
     printf(GREEN "[ debug - parse_arguments ]" RESET_COL " ---------------------------\n");
 #endif
 }

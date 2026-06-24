@@ -45,12 +45,14 @@ Usage:
         Runtime duration (>0)
 ```
 
-| option                        | description                                                                                                       |
-|-------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| `-s`, `--size` <string>       | Specify the amount of memory to allocate (e.g. 1024M, 8G, 1T)                                                     |
-| `-p`, `--percentage`  <float> | Specify the percentage with respect to the total available memory to fill [0.0-100.0]                             |
-| `-e`, `--estimate`            | If specify, estimate the ram bandwidth and exit without continuing with the stress test.                          |
-| `-t`, `--time-to-run` <int>     | Specify the runtime duration **for each individual benchmark** in seconds (>0). It applies if `-e` is not setted. |
+| option                        | description                                                                                                                     |
+|-------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| `-s`, `--size` <string>       | Specify the amount of memory to allocate (e.g. 1024M, 8G, 1T)                                                                   |
+| `-p`, `--percentage`  <float> | Specify the percentage with respect to the total available memory to fill [0.0-100.0]                                           |
+| `-e`, `--estimate`            | If specify, estimate the ram bandwidth and exit without continuing with the stress test.                                        |
+| `-t`, `--time-to-run` <int>     | Specify the runtime duration **for each individual benchmark** in seconds (>0). It applies if `-e` is not setted.               | 
+| `-r`, `--runs` <int> | Specify the number of runs for each individual benchmark (>0). Default is: 15                                                   |
+|`w`, `--wait-time` <int> | Specify how many seconds to wait before one run and the next one (>0). Default is: 30 seconds. |
 
 > **Notes:**
 > - One of `-s` or `-p` must be specified, but not both.

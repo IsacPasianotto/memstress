@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <unistd.h>
 
 #include "bw_evaluation.h"
 #include "cli_interface.h"
@@ -6,6 +7,7 @@
 #include "hold_memory_bitflip.h"
 #include "hold_memory_constant_pattern.h"
 #include "hold_memory_random_pattern.h"
+#include "log_to_file.h"
 #include "utils.h"
 
 int main(int argc, char *argv[])
@@ -24,21 +26,38 @@ int main(int argc, char *argv[])
         return EXIT_SUCCESS;
     }
 
-    // 3. otherwise launch the various stress test
+    // in debug mode do not run the whole benchmark!
+#ifdef DEBUG
     printf("Running `hold_memory_constant_pattern` func for %ud seconds",opts.time_to_run);
     double bw1 = hold_memory_constant_pattern(bytes_to_allocate, opts.time_to_run);
     printf("Running `hold_memory_bitflip` func for %ud seconds",opts.time_to_run);
     double bw2 = hold_memory_bitflip(bytes_to_allocate, opts.time_to_run);
     printf("Running `hold_memory_random_pattern` func for %ud seconds",opts.time_to_run);
     double bw3 = hold_memory_random_pattern(bytes_to_allocate, opts.time_to_run);
-#ifdef DEBUG
     printf(CYAN "[ debug - main ]" RESET_COL "func \t\t\t bw\n");
     printf(CYAN "[ debug - main ]" RESET_COL " hold_memory_constant_pattern\t%.3f MB/s\n", bw1);
     printf(CYAN "[ debug - main ]" RESET_COL " hold_memory_bitflip\t\t%.3f MB/s\n", bw2);
     printf(CYAN "[ debug - main ]" RESET_COL " hold_memory_random_pattern\t%.3f MB/s\n", bw3);
+    return EXIT_SUCCESS;
 #endif
 
+    // 3. otherwise launch the various stress test
 
-    printf("For now nothing is implemented yet!\n");
+    for (int iter = 0; iter < opts.number_of_runs; iter++)
+    {
+        char string[256];
+        snprintf(string, sizeof(string), "[start] iteration %d", iter);
+        write_event_to_file(string, EVENT_FILENAME);
+        double bw1, bw2, bw3;
+        bw1 = hold_memory_constant_pattern(bytes_to_allocate, opts.seconds_across_runs);
+        sleep(opts.seconds_across_runs);
+        bw2 = hold_memory_bitflip(bytes_to_allocate, opts.seconds_across_runs);
+        sleep(opts.seconds_across_runs);
+        bw3 = hold_memory_random_pattern(bytes_to_allocate, opts.seconds_across_runs);
+        sleep(opts.seconds_across_runs);
+        snprintf(string, sizeof(string), "[end] iteration %d", iter);
+        write_event_to_file(string, EVENT_FILENAME);
+    }
+
     return EXIT_SUCCESS;
 }
