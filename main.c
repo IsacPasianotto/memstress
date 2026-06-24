@@ -45,21 +45,48 @@ int main(int argc, char *argv[])
 
     // 3. otherwise launch the various stress test
 
-    for (int iter = 0; iter < opts.number_of_runs; iter++)
+    // 3.1 allocate_and_to_nothing
+    for (int i = 0; i < opts.number_of_runs; i++)
     {
         char string[256];
-        snprintf(string, sizeof(string), "[start] iteration %d", iter);
+        snprintf(string, sizeof(string), "[start] allocate_and_do_nothing iteration %d", i);
         write_event_to_file(string, EVENT_FILENAME);
-        double bw2, bw3, bw4;
         allocate_and_do_nothing(bytes_to_allocate, opts.time_to_run);
         sleep(opts.seconds_across_runs);
-        bw1 = hold_memory_constant_pattern(bytes_to_allocate, opts.time_to_run);
+        snprintf(string, sizeof(string), "[end] allocate_and_do_nothing iteration %d", i);
+        write_event_to_file(string, EVENT_FILENAME);
+    }
+    // 3.2 hold_memory_constant_pattern
+    for (int i = 0; i < opts.number_of_runs; i++)
+    {
+        char string[256];
+        snprintf(string, sizeof(string), "[start] hold_memory_constant_pattern %d", i);
+        write_event_to_file(string, EVENT_FILENAME);
+        double bw = hold_memory_constant_pattern(bytes_to_allocate, opts.time_to_run);
         sleep(opts.seconds_across_runs);
-        bw2 = hold_memory_bitflip(bytes_to_allocate, opts.time_to_run);
+        snprintf(string, sizeof(string), "[end] hold_memory_constant_pattern %d", i);
+        write_event_to_file(string, EVENT_FILENAME);
+    }
+    // 3.3 hold_memory_bitflip
+    for (int i = 0; i < opts.number_of_runs; i++)
+    {
+        char string[256];
+        snprintf(string, sizeof(string), "[start] hold_memory_bitflip %d", i);
+        write_event_to_file(string, EVENT_FILENAME);
+        double bw = hold_memory_bitflip(bytes_to_allocate, opts.time_to_run);
         sleep(opts.seconds_across_runs);
-        bw3 = hold_memory_random_pattern(bytes_to_allocate, opts.time_to_run);
+        snprintf(string, sizeof(string), "[end] hold_memory_bitflip %d", i);
+        write_event_to_file(string, EVENT_FILENAME);
+    }
+    // 3.4 holt_memory_random_pattern
+    for (int i = 0; i < opts.number_of_runs; i++)
+    {
+        char string[256];
+        snprintf(string, sizeof(string), "[start] hold_memory_random_pattern %d", i);
+        write_event_to_file(string, EVENT_FILENAME);
+        double bw = hold_memory_random_pattern(bytes_to_allocate, opts.time_to_run);
         sleep(opts.seconds_across_runs);
-        snprintf(string, sizeof(string), "[end] iteration %d", iter);
+        snprintf(string, sizeof(string), "[end] hold_memory_random_pattern %d", i);
         write_event_to_file(string, EVENT_FILENAME);
     }
 
