@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <omp.h>
-#include <string.h>
 
 #include "hold_memory_constant_pattern.h"
 #include "log_to_file.h"

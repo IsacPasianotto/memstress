@@ -6,3 +6,7 @@
 
 # --- Build
 /build/
+
+# --- outputs
+memstress_events.log
+
