@@ -51,9 +51,10 @@ double hold_memory_bitflip(size_t size, unsigned int seconds)
         uint64_t start = (uint64_t) tid * chunk;
         uint64_t len = (tid == nthreads - 1) ? size - start : chunk;
         uint64_t *tptr = (uint64_t *) (buffer + start);
-        uint64_t pattern1 = CONST_BITFLIP_PATTERN1;
-        uint64_t pattern2 = CONST_BITFLIP_PATTERN2;
+        // uint64_t pattern1 = CONST_BITFLIP_PATTERN1;
+        // uint64_t pattern2 = CONST_BITFLIP_PATTERN2;
         uint64_t num_words = len / sizeof(uint64_t);
+        unsigned int localiter = 0;
 
         double starttime, elapsed_time;
         starttime = omp_get_wtime();
@@ -61,14 +62,21 @@ double hold_memory_bitflip(size_t size, unsigned int seconds)
 
         while (elapsed_time < seconds)
         {
+            uint64_t pattern = localiter % 2 == 0 ? CONST_BITFLIP_PATTERN1 : CONST_BITFLIP_PATTERN2;
+            // for (uint64_t i = 0; i < num_words; i++)
+            // {
+            //     tptr[i] = pattern1;
+            // }
+            // for (uint64_t i = 0; i < num_words; i++)
+            // {
+            //     tptr[i] = pattern2;
+            // }
             for (uint64_t i = 0; i < num_words; i++)
             {
-                tptr[i] = pattern1;
+                tptr[i] = pattern;
             }
-            for (uint64_t i = 0; i < num_words; i++)
-            {
-                tptr[i] = pattern2;
-            }
+            localiter++;
+
             #pragma omp single nowait
             iterperformed++;
 
@@ -78,7 +86,7 @@ double hold_memory_bitflip(size_t size, unsigned int seconds)
     write_event_to_file("[end] hold_memory_bitflip", EVENT_FILENAME);
 
     // double time read-write in this loop 2.0 -> 4.0
-    bw = 4.0 * size * iterperformed / seconds;
+    bw = 2.0 * size * iterperformed / seconds;
     bw = bw / (1024.0 * 1024.0);
     free(buffer);
     return bw;
