@@ -40,11 +40,12 @@ int main(int argc, char *argv[])
     printf(CYAN "[ debug - main ]" RESET_COL " hold_memory_constant_pattern\t%.3f MB/s\n", bw1);
     printf(CYAN "[ debug - main ]" RESET_COL " hold_memory_bitflip\t\t%.3f MB/s\n", bw2);
     printf(CYAN "[ debug - main ]" RESET_COL " hold_memory_random_pattern\t%.3f MB/s\n", bw3);
-    return EXIT_SUCCESS;
+    //return EXIT_SUCCESS;
 #endif
 
     // 3. otherwise launch the various stress test
 
+    write_csv_header(CSV_FILENAME);
     // 3.1 allocate_and_to_nothing
     for (int i = 0; i < opts.number_of_runs; i++)
     {
@@ -66,6 +67,7 @@ int main(int argc, char *argv[])
         sleep(opts.seconds_across_runs);
         snprintf(string, sizeof(string), "[end] hold_memory_constant_pattern %d", i);
         write_event_to_file(string, EVENT_FILENAME);
+        write_bw_record(CSV_FILENAME, "hold_memory_constant_pattern", bw);
     }
     // 3.3 hold_memory_bitflip
     for (int i = 0; i < opts.number_of_runs; i++)
@@ -77,6 +79,7 @@ int main(int argc, char *argv[])
         sleep(opts.seconds_across_runs);
         snprintf(string, sizeof(string), "[end] hold_memory_bitflip %d", i);
         write_event_to_file(string, EVENT_FILENAME);
+        write_bw_record(CSV_FILENAME, "hold_memory_bitflip", bw);
     }
     // 3.4 holt_memory_random_pattern
     for (int i = 0; i < opts.number_of_runs; i++)
@@ -88,6 +91,7 @@ int main(int argc, char *argv[])
         sleep(opts.seconds_across_runs);
         snprintf(string, sizeof(string), "[end] hold_memory_random_pattern %d", i);
         write_event_to_file(string, EVENT_FILENAME);
+        write_bw_record(CSV_FILENAME, "hold_memory_random_pattern", bw);
     }
 
     return EXIT_SUCCESS;
