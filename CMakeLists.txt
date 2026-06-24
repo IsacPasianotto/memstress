@@ -20,7 +20,9 @@ set(MAIN_SRC main.c
         src/log_to_file.c
         include/log_to_file.h
         src/bw_evaluation.c
-        include/bw_evaluation.h)
+        include/bw_evaluation.h
+        src/hold_memory_constant_pattern.c
+        include/hold_memory_constant_pattern.h)
 
 # ---- Target
 add_executable(memstress ${MAIN_SRC} ${SRC})

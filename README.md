@@ -54,5 +54,7 @@ Usage:
 
 > **Notes:**
 > - One of `-s` or `-p` must be specified, but not both.
-> - If `-e` is specified, you can build adding the `-DITER_BW_ESTIMATION` option to override the default number of iterations for the bandwidth estimation. The default is 30 iterations.
 
+***Optionnal parameters***
+- `-DITER_BW_ESTIMATION <int>`: set this option to override the default number of iterations for the bandwidth estimation. The default is 30 iterations. It applies only when `-e` is specified.
+- `-DEVENT_FILENAME <filename>`: set this option to specify the filename for the event log. The default is `memstress_events.log`. It applies only when actual stress test is performed (i.e. when `-e` is not specified).

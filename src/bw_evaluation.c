@@ -7,7 +7,7 @@
 #include "utils.h"
 
 // avoid fist-touch faults during timed section
-char* touch_memory_first(size_t size)
+static char* touch_memory_first(size_t size)
 {
     char* buffer;
     buffer = (char *) malloc(size);
@@ -47,7 +47,7 @@ double estimate_bw(uint64_t size_to_alloc)
             uint64_t start = tid * chunk;
             uint64_t len = (tid == nthreads - 1) ? size_to_alloc % chunk : chunk;
             // write a simple pattern
-            memset(buffer + start, 0xAA, len);
+            memset(buffer + start, 0x0A, len);
         }
         end_time = omp_get_wtime();
         elapsed_time = end_time - start_time;
