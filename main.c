@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "utils.h"
+#include "bw_evaluation.h"
 #include "cli_interface.h"
 #include "count_mem_bytes.h"
 
@@ -13,7 +13,17 @@ int main(int argc, char *argv[])
 
     uint64_t bytes_to_allocate = opts.size_to_alloc ? get_bytes_count_from_string(opts.size_to_alloc) : get_ram_bytes_to_allocate(opts.percentage_to_fill);
 
-    printf("For now nothing is implemented yet!");
+    //2. if -e then estimante the bw and exit
+    if (opts.make_bw_estimate)
+    {
+        double bw = estimate_bw(bytes_to_allocate);
+        printf("Estimated bandwidth: %.2f GB/s\n", bw);
+        return EXIT_SUCCESS;
+    }
 
+    // 2.bis otherwise launch the various stress test
+
+
+    printf("For now nothing is implemented yet!");
     return EXIT_SUCCESS;
 }

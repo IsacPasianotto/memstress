@@ -12,8 +12,15 @@ set(CMAKE_C_STANDARD 23)
 #file(GLOB SRC "src/*.c")
 # --- auto-edited by c-lion, main
 set(MAIN_SRC main.c
+        include/utils.h
         src/cli_interface.c
-        src/count_mem_bytes.c)
+        include/cli_interface.h
+        src/count_mem_bytes.c
+        include/count_mem_bytes.h
+        src/log_to_file.c
+        include/log_to_file.h
+        src/bw_evaluation.c
+        include/bw_evaluation.h)
 
 # ---- Target
 add_executable(memstress ${MAIN_SRC} ${SRC})
